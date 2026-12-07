@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const popEl=$('population'), foodEl=$('nutrients'), genEl=$('generations'), ageEl=$('world-age'), eventEl=$('eco-event');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w=0,h=0,dpr=1, beings=[], food=[], paused=false, speed=1, age=0, last=0, frameId=0, generation=1, tick=0;
+  let w=0,h=0,dpr=1, beings=[], food=[], paused=false, speed=1, age=0, last=0, frameId=0, generation=1, tick=0, nutrientClock=0;
   const rand=(a,b)=>Math.random()*(b-a)+a;
   const palette=['#c7f36b','#7de4e1','#a89aff','#f5b7dc'];
   function organism(x=rand(20,w-20),y=rand(20,h-20),parent=null){
@@ -53,6 +53,16 @@
       if(b.energy<=0){beings.splice(i,1);eventEl.textContent='A LIGHT WENT QUIET';}
     }
     food=food.filter(f=>f.life>0);for(const f of food)f.life-=.00018*t;
+    // A quiet nutrient cycle: when the pantry runs low, a small cluster regrows near an edge.
+    nutrientClock+=t;
+    if(nutrientClock>=300&&food.length<90){
+      nutrientClock=0;
+      const edge=Math.floor(Math.random()*4), pad=18;
+      const x=edge===0?pad:edge===1?w-pad:rand(pad,w-pad);
+      const y=edge===2?pad:edge===3?h-pad:rand(pad,h-pad);
+      for(let j=0;j<6;j++)food.push({x:x+rand(-18,18),y:y+rand(-18,18),r:rand(1.5,2.6),life:1});
+      eventEl.textContent='THE WORLD GREW A LITTLE FOOD';
+    }
     if(beings.length===0){beings.push(organism());eventEl.textContent='A NEW COLONY BEGINS';}
     age+=dt/1000*speed;
     updateStats();ageEl.textContent=String(Math.floor(age/60)).padStart(2,'0')+':'+String(Math.floor(age%60)).padStart(2,'0');
