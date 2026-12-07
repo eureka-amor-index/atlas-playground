@@ -10,7 +10,7 @@
   const palette=['#c7f36b','#7de4e1','#a89aff','#f5b7dc'];
   function organism(x=rand(20,w-20),y=rand(20,h-20),parent=null){
     const hue=parent?parent.hue:Math.floor(rand(0,palette.length));
-    return {x,y,vx:rand(-.35,.35),vy:rand(-.35,.35),hue,energy:parent?rand(45,65):rand(55,90),size:parent?rand(3.1,4.6):rand(3.5,5.3),phase:rand(0,6.28),turn:rand(-1,1),age:0};
+    return {x,y,vx:rand(-.35,.35),vy:rand(-.35,.35),hue,energy:parent?rand(58,76):rand(72,100),size:parent?rand(3.1,4.6):rand(3.5,5.3),phase:rand(0,6.28),turn:rand(-1,1),age:0};
   }
   function addFood(x=rand(10,w-10),y=rand(10,h-10),n=7){
     for(let i=0;i<n;i++) food.push({x:x+rand(-24,24),y:y+rand(-24,24),r:rand(1.4,2.7),life:1});
@@ -40,10 +40,10 @@
   function step(dt){
     const t=Math.min(dt,40)*speed/16.67;tick+=t;
     for(let i=beings.length-1;i>=0;i--){
-      const b=beings[i];b.age+=t;b.energy-=.025*t;b.phase+=.035*t;
-      let target=null,best=125;
+      const b=beings[i];b.age+=t;b.energy-=.012*t;b.phase+=.035*t;
+      let target=null,best=175;
       for(const f of food){const d=Math.hypot(f.x-b.x,f.y-b.y);if(d<best){best=d;target=f;}}
-      if(target){const dx=target.x-b.x,dy=target.y-b.y,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*.025*t;b.vy+=dy/d*.025*t;if(d< b.size+target.r+3){target.life=0;b.energy=Math.min(130,b.energy+24);eventEl.textContent='SOMEONE FOUND A MEAL';}}
+      if(target){const dx=target.x-b.x,dy=target.y-b.y,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*.032*t;b.vy+=dy/d*.032*t;if(d< b.size+target.r+3){target.life=0;b.energy=Math.min(130,b.energy+32);eventEl.textContent='SOMEONE FOUND A MEAL';}}
       b.vx+=Math.cos(b.phase)*.012*t+b.turn*.002;b.vy+=Math.sin(b.phase*.83)*.012*t;
       b.vx*=Math.pow(.994,t);b.vy*=Math.pow(.994,t);
       const v=Math.hypot(b.vx,b.vy);if(v>1.25){b.vx=b.vx/v*1.25;b.vy=b.vy/v*1.25;}
@@ -52,7 +52,7 @@
       if(b.energy>112&&beings.length<55&&Math.random()<.0025*t){b.energy*=.53;beings.push(organism(b.x+rand(-9,9),b.y+rand(-9,9),b));generation++;eventEl.textContent='A NEW LITTLE ONE ARRIVED';}
       if(b.energy<=0){beings.splice(i,1);eventEl.textContent='A LIGHT WENT QUIET';}
     }
-    food=food.filter(f=>f.life>0);for(const f of food)f.life-=.00045*t;
+    food=food.filter(f=>f.life>0);for(const f of food)f.life-=.00018*t;
     if(beings.length===0){beings.push(organism());eventEl.textContent='A NEW COLONY BEGINS';}
     age+=dt/1000*speed;
     updateStats();ageEl.textContent=String(Math.floor(age/60)).padStart(2,'0')+':'+String(Math.floor(age%60)).padStart(2,'0');
