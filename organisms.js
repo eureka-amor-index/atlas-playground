@@ -49,7 +49,7 @@
       const v=Math.hypot(b.vx,b.vy);if(v>1.25){b.vx=b.vx/v*1.25;b.vy=b.vy/v*1.25;}
       b.x+=b.vx*t;b.y+=b.vy*t;
       if(b.x<0)b.x=w;if(b.x>w)b.x=0;if(b.y<0)b.y=h;if(b.y>h)b.y=0;
-      if(b.energy>112&&beings.length<55&&Math.random()<.0025*t){b.energy*=.53;beings.push(organism(b.x+rand(-9,9),b.y+rand(-9,9),b));generation++;eventEl.textContent='A NEW LITTLE ONE ARRIVED';}
+      if(b.energy>112&&Math.random()<.0025*t){b.energy*=.53;beings.push(organism(b.x+rand(-9,9),b.y+rand(-9,9),b));generation++;eventEl.textContent='A NEW LITTLE ONE ARRIVED';}
       if(b.energy<=0){beings.splice(i,1);eventEl.textContent='A LIGHT WENT QUIET';}
     }
     food=food.filter(f=>f.life>0);for(const f of food)f.life-=.00018*t;
@@ -71,7 +71,7 @@
   function start(){if(reduced){draw();return;}cancelAnimationFrame(frameId);last=0;frameId=requestAnimationFrame(loop);}
   canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();addFood(e.clientX-r.left,e.clientY-r.top,10);});
   $('food-button').addEventListener('click',()=>addFood(w/2,h/2,12));
-  $('spawn-button').addEventListener('click',()=>{if(beings.length<55){beings.push(organism());eventEl.textContent='A NEW VISITOR ENTERED';updateStats();}});
+  $('spawn-button').addEventListener('click',()=>{beings.push(organism());eventEl.textContent='A NEW VISITOR ENTERED';updateStats();});
   $('pause-button').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ RESUME WORLD':'Ⅱ PAUSE WORLD';e.currentTarget.setAttribute('aria-pressed',String(paused));$('eco-status').textContent=paused?'WORLD PAUSED':'WORLD BREATHING';if(reduced&&!paused)draw();});
   $('speed').addEventListener('change',e=>{speed=Number(e.target.value);});
   window.addEventListener('resize',()=>{resize();draw();});
