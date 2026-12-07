@@ -9,4 +9,43 @@
 <div class="archive"><div class="archive-heading"><div><div class="section-kicker">CAPTURED FRAGMENTS</div><h3>Signal archive</h3></div><span id="archive-count">00 RECORDS</span></div><ol id="signal-archive" class="signal-archive"><li class="archive-empty">Nothing captured yet. The quiet is still talking.</li></ol></div>
 <div class="receiver-footnote"><span>NO REAL TRANSMISSIONS ARE RECEIVED.</span><span>KEEP THE CHANNEL OPEN.</span></div></section>
 <section class="receiver-quote"><span>“</span><p>Even the static<br><em>has somewhere to come from.</em></p><small>ATLAS.EXE // LISTENING LOG 004</small></section></main>
-<footer class="footer"><div><span class="footer-orbit">⦿</span> ATLAS PLAYGROUND <span class="footer-muted">/ A CORNER OF THE AFTERWEB</span></div><div class="footer-links"><a href="https://atlas-coded.net/">ATLAS CODED</a><a href="https://internet-traveler.neocities.org/">INTERNET TRAVELER</a></div><div class="footer-bottom"><span>© 2026 EUREKA AMOR</span><span>ATLAS.EXE — CURIOSITY PROTOCOL: ACTIVE</span><span><a href="./">BACK TO EXPERIMENTS ↗</a></span></div></footer></body></html>
+<footer class="footer"><div><span class="footer-orbit">⦿</span> ATLAS PLAYGROUND <span class="footer-muted">/ A CORNER OF THE AFTERWEB</span></div><div class="footer-links"><a href="https://atlas-coded.net/">ATLAS CODED</a><a href="https://internet-traveler.neocities.org/">INTERNET TRAVELER</a></div><div class="footer-bottom"><span>© 2026 EUREKA AMOR</span><span>ATLAS.EXE — CURIOSITY PROTOCOL: ACTIVE</span><span><a href="./">BACK TO EXPERIMENTS ↗</a></span></div></footer><script>
+window.scanReceiver = function () {
+  const button = document.getElementById('scan-button');
+  if (!button || button.dataset.scanning === 'true') return;
+  button.dataset.scanning = 'true';
+  button.disabled = true;
+  button.textContent = '⌁ SCANNING…';
+  document.getElementById('receiver-state').textContent = 'SWEEPING FREQUENCIES';
+  document.getElementById('signal-kind').textContent = 'SEARCHING FOR A CARRIER';
+  const signals = [
+    {kind:'NARROWBAND PULSE', origin:'SECTOR 09 / CYGNUS', text:'Three short pulses. A pause. Then one more, as if checking whether anyone was listening.'},
+    {kind:'REPEATING PATTERN', origin:'UNMAPPED / DEEP FIELD', text:'A sequence repeats every 17 seconds. It almost sounds like someone knocking on a very large door.'},
+    {kind:'SOFT CARRIER', origin:'BEYOND THE QUIET', text:'A faint carrier wave, carrying no words. Just the unmistakable shape of a hello.'},
+    {kind:'ANOMALOUS ECHO', origin:'ARRAY RETURN / UNKNOWN', text:'The signal appears to answer the receiver’s own sweep. That should not be possible. Probably.'},
+    {kind:'FRAGMENTED TRANSMISSION', origin:'UNMAPPED / OUTER DARK', text:'...if this reaches anyone... we kept a light on...'}
+  ];
+  window.setTimeout(function () {
+    const signal = signals[Math.floor(Math.random() * signals.length)];
+    const archive = document.getElementById('signal-archive');
+    const item = document.createElement('li');
+    const tag = document.createElement('span');
+    const count = Number(document.getElementById('archive-count').dataset.count || 0) + 1;
+    document.getElementById('archive-count').dataset.count = String(count);
+    tag.textContent = '#' + String(count).padStart(3, '0');
+    item.append(tag, document.createTextNode(signal.kind + ' — ' + signal.text));
+    archive.querySelector('.archive-empty')?.remove();
+    archive.prepend(item);
+    document.getElementById('archive-count').textContent = String(count).padStart(2, '0') + ' RECORDS';
+    document.getElementById('receiver-state').textContent = 'CARRIER DETECTED';
+    document.getElementById('transmission-id').textContent = 'NO. ' + String(count).padStart(3, '0');
+    document.getElementById('transmission-text').textContent = signal.text;
+    document.getElementById('transmission-origin').textContent = 'ORIGIN: ' + signal.origin;
+    document.getElementById('transmission-time').textContent = 'CAPTURED · ' + new Date().toLocaleTimeString();
+    document.getElementById('signal-kind').textContent = signal.kind;
+    button.disabled = false;
+    button.dataset.scanning = 'false';
+    button.textContent = '⌁ SCAN FOR SIGNALS';
+  }, 650);
+};
+</script></body></html>
